@@ -4,6 +4,7 @@ using OopPaint.Data;
 using OopPaint.Data.Enums;
 using OopPaint.Data.Geometry;
 using OopPaint.Data.Interfaces;
+using Rectangle = OopPaint.Data.Geometry.Rectangle;
 
 namespace OopPaint.Services
 {
@@ -71,53 +72,80 @@ namespace OopPaint.Services
             switch (figureType)
             {
                 case FigureType.Square:
-                    //todo: Dodaj kwadrat
+                    AddSquare();
                     break;
 
                 case FigureType.Rectangle:
-                    //todo: Dodaj prostokąt
+                    AddRectangle();
                     break;
 
                 case FigureType.Circle:
-                    //todo: Dodaj koło
+                    AddCircle();
                     break;
 
                 case FigureType.Triangle:
-                    //todo: Dodaj trójkąt
+                    AddTriangle();
                     break;
             }
         }
 
         private void AddSquare()
         {
-            //todo: Utwórz i dodaj kwadrat
 
-            //var square = new Square() { ... };
-            //AddFigure(square);
+            var square = new Square()
+            {
+                Side = FigureSettings.SquareEdgeLength,
+                Location = GetRandomPoint(FigureSettings.SquareEdgeLength, FigureSettings.SquareEdgeLength),
+                FillingColor = FigureSettings.CurrentBorderColor,
+                BorderColor = FigureSettings.CurrentBorderColor,
+                TextColor = FigureSettings.CurrentBorderColor
+            };
+
+            AddFigure(square);
         }
 
         private void AddRectangle()
         {
-            //todo: Utwórz i dodaj prostokąt
-
-            //var rectangle = new Rectangle() { ... };
-            //AddFigure(rectangle);
+            Data.Geometry.Rectangle rectangle = new();
+            rectangle = new Rectangle()
+            {
+                Height = FigureSettings.RectangleHeight,
+                Width = FigureSettings.RectangleWidth,
+                Location = GetRandomPoint(FigureSettings.SquareEdgeLength, FigureSettings.SquareEdgeLength),
+                FillingColor = FigureSettings.CurrentBorderColor,
+                BorderColor = FigureSettings.CurrentBorderColor,
+                TextColor = FigureSettings.CurrentBorderColor
+            };
+            AddFigure(rectangle);
         }
 
         private void AddCircle()
         {
-            //todo: Utwórz i dodaj koło
 
-            //var circle = new Circle() { ... };
-            //AddFigure(circle);
+            var circle = new Circle()
+            {
+                Radius = FigureSettings.CircleRadius,
+                FillingColor = FigureSettings.CurrentBorderColor,
+                BorderColor = FigureSettings.CurrentBorderColor,
+                TextColor = FigureSettings.CurrentBorderColor,
+                //Location = GetRandomPoint()
+            };
+            AddFigure(circle);
         }
 
         private void AddTriangle()
         {
-            //todo: Utwórz i dodaj trójkąt
 
-            //var triangle = new Triangle() { ... };
-            //AddFigure(triangle);
+            var triangle = new Triangle
+            {
+                Height = FigureSettings.TriangleHeight,
+                BaseWidth = FigureSettings.TriangleBaseWidth,
+                Location = GetRandomPoint(FigureSettings.TriangleBaseWidth, FigureSettings.TriangleHeight),
+                FillingColor = FigureSettings.CurrentBorderColor,
+                BorderColor = FigureSettings.CurrentBorderColor,
+                TextColor = FigureSettings.CurrentBorderColor
+            };
+            AddFigure(triangle);
         }
 
         /// <summary>
@@ -141,18 +169,14 @@ namespace OopPaint.Services
         /// <param name="figure"></param>
         private void SetInfo(IFigure figure)
         {
-            //todo: Ustaw pole powierzchni figury (u² to skrót od "jednostka (unit) do kwadratu")
             _textControls.AreaLabel.Text = $"{String.Empty} u²";
 
-            //todo: Ustaw obwód figury (u to skrót od "jednostka (unit)")
             _textControls.PerimeterLabel.Text = $"{String.Empty} u";
 
-            //todo: Ustaw nazwę klasy figury
             _textControls.ClassLabel.Text = String.Empty;
 
             if (figure is IDescribable drawFig)
             {
-                //todo: Ustaw opis figury w polu StatementBox (dostępne w zmiennej drawFig)
                 _textControls.StatementBox.Text = String.Empty;
             }
 
