@@ -40,6 +40,7 @@ namespace OopPaint
             groupBox2 = new GroupBox();
             figureSettingsBtn = new Button();
             groupBox3 = new GroupBox();
+            clearButton = new Button();
             tableLayoutPanel2 = new TableLayoutPanel();
             lblAreaCaption = new Label();
             areaLabel = new Label();
@@ -218,7 +219,7 @@ namespace OopPaint
             // 
             // figureSettingsBtn
             // 
-            figureSettingsBtn.Location = new Point(6, 202);
+            figureSettingsBtn.Location = new Point(9, 202);
             figureSettingsBtn.Name = "figureSettingsBtn";
             figureSettingsBtn.Size = new Size(259, 30);
             figureSettingsBtn.TabIndex = 5;
@@ -228,6 +229,7 @@ namespace OopPaint
             // 
             // groupBox3
             // 
+            groupBox3.Controls.Add(clearButton);
             groupBox3.Controls.Add(tableLayoutPanel2);
             groupBox3.Controls.Add(lblInstructions);
             groupBox3.Controls.Add(statementBox);
@@ -237,6 +239,16 @@ namespace OopPaint
             groupBox3.TabIndex = 13;
             groupBox3.TabStop = false;
             groupBox3.Text = "Szczegóły";
+            // 
+            // clearButton
+            // 
+            clearButton.Location = new Point(9, 103);
+            clearButton.Name = "clearButton";
+            clearButton.Size = new Size(259, 23);
+            clearButton.TabIndex = 18;
+            clearButton.Text = "Wyczyść";
+            clearButton.UseVisualStyleBackColor = true;
+            clearButton.Click += clearButton_Click;
             // 
             // tableLayoutPanel2
             // 
@@ -351,9 +363,9 @@ namespace OopPaint
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(903, 652);
+            Controls.Add(groupBox2);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
-            Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -393,5 +405,6 @@ namespace OopPaint
         private TableLayoutPanel tableLayoutPanel2;
         private Label label4;
         private Label classLabel;
+        private Button clearButton;
     }
 }

@@ -53,5 +53,10 @@ namespace OopPaint
                 _engine.UpdateFigureSettings(settingsForm.FigureSettings);
             }
         }
+
+        private void clearButton_Click(object sender, EventArgs e)
+        {
+            _engine.ClearAllFigures();
+        }
     }
 }

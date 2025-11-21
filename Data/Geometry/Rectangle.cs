@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OopPaint.Data.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,19 +7,17 @@ using System.Threading.Tasks;
 
 namespace OopPaint.Data.Geometry
 {
-    internal class Rectangle : FigureToDrawBase
+    internal class Rectangle : FigureToDrawBase, IDescribable, IRightClickable
     {
         public float Width { get; set; }
         public float Height { get; set; }
-        public float X { get; private set; }
-        public float Y { get; private set; }
 
         public override bool ContainsPoint(PointF p)
         {
-            float minX = this.X;
-            float maxX = this.X + this.Width;
-            float minY = this.Y;
-            float maxY = this.Y + this.Height;
+            float minX = Location.X;
+            float maxX = Location.X + Width;
+            float minY = Location.Y;
+            float maxY = Location.Y + Height;
             return (p.X >= minX && p.X <= maxX) && (p.Y >= minY && p.Y <= maxY);
         }
 
@@ -40,16 +39,32 @@ namespace OopPaint.Data.Geometry
 
         public override double GetArea()
         {
-            throw new NotImplementedException();
+            return Width * Height;
         }
 
         public override double GetPerimeter()
         {
-            throw new NotImplementedException();
+            return 2 * (Width + Height);
         }
         public override PointF GetCenter()
         {
-            return new PointF(Width/2,Height/2);
+            return new PointF(Location.X + Width / 2f, Location.Y + Height / 2f);
         }
+
+        string IDescribable.GetDescription()
+        {
+            return "To jest prostokąt.";
         }
+
+        void IRightClickable.RightClickAction()
+        {
+            // Obrócenie prostokąta: zamiena szerokości z wysokością
+            (Width, Height) = (Height, Width);
+        }
+
+        public override string GetInnerText()
+        {
+            return $"W = {Width}\nH = {Height}";
+        }
+    }
 }

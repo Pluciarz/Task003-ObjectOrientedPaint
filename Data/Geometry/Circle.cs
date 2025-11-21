@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OopPaint.Data.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace OopPaint.Data.Geometry
 {
-    internal class Circle : FigureToDrawBase
+    internal class Circle : FigureToDrawBase, IDescribable, IRightClickable
     {
         public float Radius { get; set; }
 
@@ -41,13 +42,33 @@ namespace OopPaint.Data.Geometry
 
         public override double GetArea()
         {
-            throw new NotImplementedException();
+            return Math.PI * Radius * Radius;
         }
 
         public override double GetPerimeter()
         {
-            throw new NotImplementedException();
+            return 2 * Math.PI * Radius;
         }
         public override PointF GetCenter() => Location;
+
+        string IDescribable.GetDescription()
+        {
+            return "To jest koło.";
+        }
+
+        void IRightClickable.RightClickAction()
+        {
+            // Zamiena kolorów wypełnienia i obramowania
+            var tmp = FillingColor;
+            FillingColor = BorderColor;
+            BorderColor = tmp;
+
+            Radius = Math.Max(5f, Radius + 5f);
+        }
+
+        public override string GetInnerText()
+        {
+            return $"R = {Radius}\nA = {Math.Round(GetArea(), 2)}";
+        }
     }
 }

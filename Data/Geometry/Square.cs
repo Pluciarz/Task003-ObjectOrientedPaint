@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OopPaint.Data.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,19 +7,16 @@ using System.Threading.Tasks;
 
 namespace OopPaint.Data.Geometry
 {
-    internal class Square : FigureToDrawBase
+    internal class Square : FigureToDrawBase, IDescribable, IRightClickable
     {
         public float Side { get; set; }
 
-        public float X { get; private set; }
-        public float Y { get; private set; }
-
         public override bool ContainsPoint(PointF p)
         {
-            float minX = this.X;
-            float maxX = this.X + this.Side;
-            float minY = this.Y;
-            float maxY = this.Y + this.Side;
+            float minX = Location.X;
+            float maxX = Location.X + Side;
+            float minY = Location.Y;
+            float maxY = Location.Y + Side;
             return (p.X >= minX && p.X <= maxX) && (p.Y >= minY && p.Y <= maxY);
         }
 
@@ -40,16 +38,32 @@ namespace OopPaint.Data.Geometry
 
         public override double GetArea()
         {
-            throw new NotImplementedException();
+            return Side * Side;
         }
 
         public override double GetPerimeter()
         {
-            throw new NotImplementedException();
+            return 4 * Side;
         }
         public override PointF GetCenter()
         {
-            return new PointF(Side / 2, Side / 2);
+            return new PointF(Location.X + Side / 2f, Location.Y + Side / 2f);
+        }
+
+        string IDescribable.GetDescription()
+        {
+            return "To jest kwadrat.";
+        }
+
+        void IRightClickable.RightClickAction()
+        {
+            // Zwiększenie rozmiaru kwadratu o 20%
+            Side *= 1.2f;
+        }
+
+        public override string GetInnerText()
+        {
+            return $"a = {Side}\nP = {Math.Round(GetPerimeter(), 2)}";
         }
     }
 }

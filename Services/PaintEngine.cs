@@ -48,14 +48,18 @@ namespace OopPaint.Services
 
         public void UpdateFigureSettings(FigureSettings newSettings)
         {
-            //todo: Zaktualizuj ustawienia figur
+            FigureSettings = newSettings;
         }
 
         public void UpdateCurrentColors(FigureColorTarget target, Color color)
         {
-            //todo: Zaktualizuj kolor w ustawieniach figur
-            //tip: Pamiętaj, że FigureSettings jest niemutowalny (immutable) - zasady kopiowania rekordów
-            //tip2: Jako argument dostajemy typ wyliczeniowy, użyj instrukcji switch
+            FigureSettings = target switch
+            {
+                FigureColorTarget.Background => FigureSettings with { CurrentBackgroundColor = color },
+                FigureColorTarget.Border => FigureSettings with { CurrentBorderColor = color },
+                FigureColorTarget.Text => FigureSettings with { CurrentTextColor = color },
+                _ => FigureSettings
+            };
         }
 
         #endregion
@@ -96,9 +100,9 @@ namespace OopPaint.Services
             {
                 Side = FigureSettings.SquareEdgeLength,
                 Location = GetRandomPoint(FigureSettings.SquareEdgeLength, FigureSettings.SquareEdgeLength),
-                FillingColor = FigureSettings.CurrentBorderColor,
+                FillingColor = FigureSettings.CurrentBackgroundColor,
                 BorderColor = FigureSettings.CurrentBorderColor,
-                TextColor = FigureSettings.CurrentBorderColor
+                TextColor = FigureSettings.CurrentTextColor
             };
 
             AddFigure(square);
@@ -112,9 +116,9 @@ namespace OopPaint.Services
                 Height = FigureSettings.RectangleHeight,
                 Width = FigureSettings.RectangleWidth,
                 Location = GetRandomPoint(FigureSettings.SquareEdgeLength, FigureSettings.SquareEdgeLength),
-                FillingColor = FigureSettings.CurrentBorderColor,
+                FillingColor = FigureSettings.CurrentBackgroundColor,
                 BorderColor = FigureSettings.CurrentBorderColor,
-                TextColor = FigureSettings.CurrentBorderColor
+                TextColor = FigureSettings.CurrentTextColor
             };
             AddFigure(rectangle);
         }
@@ -125,10 +129,10 @@ namespace OopPaint.Services
             var circle = new Circle()
             {
                 Radius = FigureSettings.CircleRadius,
-                FillingColor = FigureSettings.CurrentBorderColor,
+                FillingColor = FigureSettings.CurrentBackgroundColor,
                 BorderColor = FigureSettings.CurrentBorderColor,
-                TextColor = FigureSettings.CurrentBorderColor,
-                //Location = GetRandomPoint()
+                TextColor = FigureSettings.CurrentTextColor,
+                Location = GetRandomPoint(FigureSettings.CircleRadius, FigureSettings.CircleRadius)
             };
             AddFigure(circle);
         }
@@ -141,9 +145,9 @@ namespace OopPaint.Services
                 Height = FigureSettings.TriangleHeight,
                 BaseWidth = FigureSettings.TriangleBaseWidth,
                 Location = GetRandomPoint(FigureSettings.TriangleBaseWidth, FigureSettings.TriangleHeight),
-                FillingColor = FigureSettings.CurrentBorderColor,
+                FillingColor = FigureSettings.CurrentBackgroundColor,
                 BorderColor = FigureSettings.CurrentBorderColor,
-                TextColor = FigureSettings.CurrentBorderColor
+                TextColor = FigureSettings.CurrentTextColor
             };
             AddFigure(triangle);
         }
@@ -169,15 +173,15 @@ namespace OopPaint.Services
         /// <param name="figure"></param>
         private void SetInfo(IFigure figure)
         {
-            _textControls.AreaLabel.Text = $"{String.Empty} u²";
+            _textControls.AreaLabel.Text = $"{Math.Round(figure.GetArea(), 2)} u²";
 
-            _textControls.PerimeterLabel.Text = $"{String.Empty} u";
+            _textControls.PerimeterLabel.Text = $"{Math.Round(figure.GetPerimeter(), 2)} u";
 
-            _textControls.ClassLabel.Text = String.Empty;
+            _textControls.ClassLabel.Text = $"{figure.GetType().Name}";
 
             if (figure is IDescribable drawFig)
             {
-                _textControls.StatementBox.Text = String.Empty;
+                _textControls.StatementBox.Text = drawFig.GetDescription();
             }
 
             else
@@ -269,6 +273,17 @@ namespace OopPaint.Services
         private void InvalidateCanvas()
         {
             _canvas.Invalidate();
+        }
+
+        /// <summary>
+        /// Usuwa wszystkie figury z canvasu, czyści pola informacyjne i odświeża.
+        /// </summary>
+        public void ClearAllFigures()
+        {
+            _figures.Clear();
+            _selectedFigure = null;
+            ClearInfo();
+            InvalidateCanvas();
         }
 
         #endregion

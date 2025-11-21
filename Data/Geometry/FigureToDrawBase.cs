@@ -30,7 +30,6 @@ namespace OopPaint.Data.Geometry
         public virtual string GetInnerText()
         {
             //Domyœlnie pokazuje wspó³rzêdne œrodka figury.
-            //todo: W klasie pochodnej zmieniæ na pokazywanie pola i obwodu (lub czegoœ innego).
             var center = GetCenter();
             return $"({center.X:0.#}, {center.Y:0.#})";
         }
